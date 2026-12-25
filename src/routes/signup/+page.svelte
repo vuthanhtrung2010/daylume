@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { fromAction } from 'svelte/attachments';
 	import { LoaderCircle } from '@lucide/svelte';
 	import { Button } from '#lib/components/ui/button';
 	import {
@@ -35,13 +36,13 @@
 
 			<form
 				method="POST"
-				use:enhance={() => {
+				{@attach fromAction(enhance, () => () => {
 					submitting = true;
 					return async ({ update }) => {
 						submitting = false;
 						await update();
 					};
-				}}
+				})}
 			>
 				<CardContent class="space-y-4">
 					{#if form?.error}
