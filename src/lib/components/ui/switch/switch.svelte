@@ -24,6 +24,7 @@
 </script>
 
 <SwitchPrimitive.Root
+	data-slot="switch"
 	bind:checked
 	{disabled}
 	{id}
@@ -36,6 +37,7 @@
 	)}
 >
 	<SwitchPrimitive.Thumb
+		data-slot="switch-thumb"
 		class={cn(
 			'pointer-events-none block size-4 rounded-full bg-card shadow-sm ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0'
 		)}

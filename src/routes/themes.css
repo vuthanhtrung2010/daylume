@@ -1,0 +1,735 @@
+/* ============================================================================
+ * Multi-theme UI Design System
+ * Same layout, same Svelte components — transformed entirely through CSS via
+ * `html[data-ui="classic" | "neobrutalism" | "terminal" | "editorial"]`.
+ * ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+ * NEOBRUTALISM — Bold ink borders, hard offset shadows, punchy accents
+ * ---------------------------------------------------------------------------- */
+html[data-ui='neobrutalism'] {
+	--radius: 0.25rem;
+	--background: #fff9e8;
+	--foreground: #111111;
+	--card: #ffffff;
+	--card-foreground: #111111;
+	--popover: #fffdf5;
+	--popover-foreground: #111111;
+	--primary: #ffe14d;
+	--primary-foreground: #111111;
+	--secondary: #a7f3d0;
+	--secondary-foreground: #111111;
+	--muted: #f5eedb;
+	--muted-foreground: #3f3a2e;
+	--accent: #7dd3fc;
+	--accent-foreground: #111111;
+	--destructive: #ff4d4d;
+	--destructive-foreground: #111111;
+	--border: #111111;
+	--input: #111111;
+	--ring: #111111;
+	--birthday: #d91b5c;
+	--birthday-bg: #ffd6e5;
+	--nb-ink: #111111;
+	--nb-shadow-sm: 3px 3px 0 var(--nb-ink);
+	--nb-shadow-md: 5px 5px 0 var(--nb-ink);
+	--nb-shadow-lg: 7px 7px 0 var(--nb-ink);
+}
+
+/* Override seasonal palette tint inside neobrutalism so the style stays cohesive */
+html[data-ui='neobrutalism'] :is(.default, .christmas, .tet) {
+	--background: #fff9e8;
+	--foreground: #111111;
+	--primary: #ffe14d;
+	--primary-foreground: #111111;
+	--muted-foreground: #3f3a2e;
+	--accent: #7dd3fc;
+	--accent-foreground: #111111;
+	--border: #111111;
+	--input: #111111;
+	--ring: #111111;
+}
+
+html[data-ui='neobrutalism'] body {
+	background-color: var(--background);
+	background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 1px);
+	background-size: 20px 20px;
+	font-family:
+		'Space Grotesk',
+		ui-sans-serif,
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		Roboto,
+		sans-serif;
+}
+
+html[data-ui='neobrutalism'] :is(h1, h2, h3) {
+	font-weight: 800;
+	letter-spacing: -0.025em;
+}
+
+html[data-ui='neobrutalism'] header {
+	background: #ffe14d !important;
+	border-bottom: 3px solid var(--nb-ink) !important;
+	backdrop-filter: none !important;
+	box-shadow: 0 3px 0 rgba(17, 17, 17, 0.12);
+}
+
+html[data-ui='neobrutalism'] header nav a {
+	border: 2px solid transparent;
+	border-radius: 4px !important;
+	font-weight: 700;
+	color: #111111;
+}
+
+html[data-ui='neobrutalism'] header nav a:hover {
+	border-color: var(--nb-ink);
+	background: #ffffff;
+}
+
+html[data-ui='neobrutalism'] header nav a.bg-accent {
+	background: #ffffff;
+	border: 2px solid var(--nb-ink);
+	box-shadow: var(--nb-shadow-sm);
+}
+
+html[data-ui='neobrutalism'] header img.rounded-lg {
+	border: 2px solid var(--nb-ink);
+	box-shadow: 2px 2px 0 var(--nb-ink);
+	border-radius: 4px !important;
+}
+
+/* Cards, agenda list, gantt, dropdown, dialog */
+html[data-ui='neobrutalism'] :is([data-slot='card'], [data-slot='agenda'], [data-slot='gantt']) {
+	border: 2.5px solid var(--nb-ink) !important;
+	border-radius: 6px !important;
+	box-shadow: var(--nb-shadow-md) !important;
+	background: #ffffff;
+}
+
+html[data-ui='neobrutalism'] :is([data-slot='dialog'], [data-slot='dropdown']) {
+	border: 3px solid var(--nb-ink) !important;
+	border-radius: 6px !important;
+	box-shadow: var(--nb-shadow-lg) !important;
+}
+
+html[data-ui='neobrutalism'] [data-slot='segmented'] {
+	border: 2.5px solid var(--nb-ink) !important;
+	border-radius: 6px !important;
+	box-shadow: var(--nb-shadow-sm);
+	background: #ffffff;
+}
+
+/* Buttons & triggers */
+html[data-ui='neobrutalism']
+	:is([data-slot='button'], [data-slot='range-trigger'], [data-slot='theme-trigger']) {
+	border: 2px solid var(--nb-ink) !important;
+	border-radius: 4px !important;
+	font-weight: 700 !important;
+	box-shadow: var(--nb-shadow-sm);
+	transition:
+		transform 120ms ease,
+		box-shadow 120ms ease,
+		background-color 120ms ease;
+}
+
+html[data-ui='neobrutalism'] [data-slot='button'][data-variant='ghost'] {
+	border-color: transparent !important;
+	box-shadow: none;
+}
+
+html[data-ui='neobrutalism'] [data-slot='button'][data-variant='ghost']:hover {
+	border-color: var(--nb-ink) !important;
+	box-shadow: 2px 2px 0 var(--nb-ink);
+}
+
+html[data-ui='neobrutalism']
+	:is([data-slot='button'], [data-slot='range-trigger'], [data-slot='theme-trigger']):enabled:hover,
+html[data-ui='neobrutalism'] a[data-slot='button']:hover {
+	transform: translate(-1px, -1px);
+	box-shadow: 4px 4px 0 var(--nb-ink);
+}
+
+html[data-ui='neobrutalism']
+	:is(
+		[data-slot='button'],
+		[data-slot='range-trigger'],
+		[data-slot='theme-trigger']
+	):enabled:active,
+html[data-ui='neobrutalism'] a[data-slot='button']:active {
+	transform: translate(2px, 2px);
+	box-shadow: 1px 1px 0 var(--nb-ink);
+}
+
+html[data-ui='neobrutalism'] [data-slot='button'][data-variant='default'] {
+	background: #ffe14d;
+	color: #111111;
+}
+
+html[data-ui='neobrutalism'] [data-slot='button'][data-variant='outline'] {
+	background: #ffffff;
+	color: #111111;
+}
+
+html[data-ui='neobrutalism'] [data-slot='button'][data-variant='outline']:hover {
+	background: #7dd3fc;
+}
+
+html[data-ui='neobrutalism'] [data-slot='input'],
+html[data-ui='neobrutalism'] select {
+	border: 2.5px solid var(--nb-ink) !important;
+	border-radius: 4px !important;
+	box-shadow: 2px 2px 0 var(--nb-ink);
+	background: #ffffff;
+	font-weight: 500;
+}
+
+html[data-ui='neobrutalism'] [data-slot='input']:focus-visible,
+html[data-ui='neobrutalism'] select:focus-visible {
+	box-shadow: 4px 4px 0 var(--nb-ink);
+	outline: none;
+}
+
+html[data-ui='neobrutalism'] [data-slot='badge'] {
+	border: 2px solid var(--nb-ink) !important;
+	border-radius: 4px !important;
+	font-weight: 700;
+	box-shadow: 2px 2px 0 var(--nb-ink);
+}
+
+html[data-ui='neobrutalism'] [data-slot='switch'] {
+	border: 2px solid var(--nb-ink) !important;
+	border-radius: 4px !important;
+	background: #e5e0d0;
+}
+
+html[data-ui='neobrutalism'] [data-slot='switch'][data-state='checked'] {
+	background: #7ef2a9 !important;
+}
+
+html[data-ui='neobrutalism'] [data-slot='switch-thumb'] {
+	border: 2px solid var(--nb-ink);
+	border-radius: 2px !important;
+	background: #ffffff;
+	box-shadow: none;
+}
+
+/* Hero banner & shared cover */
+html[data-ui='neobrutalism'] .feature,
+html[data-ui='neobrutalism'] .cover {
+	background: #3b82f6 !important;
+	border: 3px solid var(--nb-ink) !important;
+	border-radius: 6px !important;
+	box-shadow: var(--nb-shadow-lg) !important;
+	color: #ffffff;
+}
+
+html[data-ui='neobrutalism'] .christmas .feature,
+html[data-ui='neobrutalism'] .christmas .cover {
+	background:
+		linear-gradient(90deg, #0f766e 56%, rgba(15, 118, 110, 0.25)),
+		var(--scene) right center / auto 100% no-repeat !important;
+}
+
+html[data-ui='neobrutalism'] .tet .feature,
+html[data-ui='neobrutalism'] .tet .cover {
+	background:
+		linear-gradient(90deg, #be123c 56%, rgba(190, 18, 60, 0.25)),
+		var(--scene) right center / auto 100% no-repeat !important;
+}
+
+html[data-ui='neobrutalism'] .feature .feature-copy {
+	max-width: 68%;
+}
+
+html[data-ui='neobrutalism'] .feature button {
+	border: 2px solid var(--nb-ink) !important;
+	border-radius: 4px !important;
+	font-weight: 800;
+	box-shadow: 3px 3px 0 var(--nb-ink);
+	transition:
+		transform 120ms ease,
+		box-shadow 120ms ease;
+}
+
+html[data-ui='neobrutalism'] .feature button:first-child {
+	background: #ffe14d !important;
+	color: #111111 !important;
+}
+
+html[data-ui='neobrutalism'] .feature button:last-child {
+	background: #ffffff !important;
+	color: #111111 !important;
+}
+
+html[data-ui='neobrutalism'] .feature button:hover {
+	transform: translate(-1px, -1px);
+	box-shadow: 4px 4px 0 var(--nb-ink);
+}
+
+html[data-ui='neobrutalism'] .feature button:active {
+	transform: translate(2px, 2px);
+	box-shadow: 1px 1px 0 var(--nb-ink);
+}
+
+html[data-ui='neobrutalism'] .feature .tabular-nums > span {
+	background: #111111;
+	color: #ffe14d;
+	border: 2px solid #ffe14d;
+	padding: 4px 10px;
+	border-radius: 4px;
+}
+
+/* Category & View toggles */
+html[data-ui='neobrutalism'] .category,
+html[data-ui='neobrutalism'] .view {
+	border: 2px solid transparent;
+	border-radius: 4px !important;
+	font-weight: 700;
+	color: #111111;
+}
+
+html[data-ui='neobrutalism'] .category:hover,
+html[data-ui='neobrutalism'] .view:hover {
+	border-color: var(--nb-ink);
+	background: #a7f3d0;
+}
+
+html[data-ui='neobrutalism'] .category[aria-pressed='true'],
+html[data-ui='neobrutalism'] .view[aria-pressed='true'] {
+	background: #ffe14d !important;
+	color: #111111 !important;
+	border: 2px solid var(--nb-ink) !important;
+	box-shadow: 2px 2px 0 var(--nb-ink);
+}
+
+/* Agenda rows */
+html[data-ui='neobrutalism'] [data-slot='agenda'] > li {
+	border-color: var(--nb-ink) !important;
+	border-width: 0 0 2px 0;
+}
+
+html[data-ui='neobrutalism'] [data-slot='agenda'] > li:last-child {
+	border-bottom-width: 0;
+}
+
+html[data-ui='neobrutalism'] [data-slot='agenda'] > li:hover {
+	background: #fff3b0 !important;
+}
+
+html[data-ui='neobrutalism'] .date {
+	background: #ffe14d !important;
+	color: #111111 !important;
+	border: 2px solid var(--nb-ink);
+	border-radius: 4px !important;
+	box-shadow: 2px 2px 0 var(--nb-ink);
+	font-weight: 800;
+}
+
+html[data-ui='neobrutalism'] .timer {
+	background: #111111;
+	color: #ffffff;
+	padding: 5px 10px;
+	border-radius: 4px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.85em;
+	justify-self: end;
+	box-shadow: 2px 2px 0 rgba(17, 17, 17, 0.25);
+}
+
+html[data-ui='neobrutalism'] .timer.birthday {
+	background: #ff5c8a;
+	color: #111111 !important;
+	border: 2px solid var(--nb-ink);
+	box-shadow: 2px 2px 0 var(--nb-ink);
+}
+
+/* Gantt */
+html[data-ui='neobrutalism'] [data-slot='gantt'] .bar {
+	border: 2px solid var(--nb-ink);
+	border-radius: 3px !important;
+	height: 18px !important;
+	box-shadow: 2px 2px 0 var(--nb-ink);
+}
+
+html[data-ui='neobrutalism'] [data-slot='gantt'] button[aria-pressed='true'] {
+	background: #ffe14d;
+	border: 2px solid var(--nb-ink);
+	font-weight: 800;
+	box-shadow: 2px 2px 0 var(--nb-ink);
+}
+
+/* Focus stage */
+html[data-ui='neobrutalism'] .focus-stage {
+	background: #3b82f6 !important;
+	background-image: radial-gradient(rgba(17, 17, 17, 0.2) 1.5px, transparent 1.5px) !important;
+	background-size: 24px 24px !important;
+}
+
+html[data-ui='neobrutalism'] .focus-stage::before {
+	display: none !important;
+}
+
+html[data-ui='neobrutalism'] .focus-stage .grid > div {
+	background: #ffe14d !important;
+	color: #111111 !important;
+	border: 3px solid #111111 !important;
+	border-radius: 6px !important;
+	box-shadow: 6px 6px 0 #111111 !important;
+	backdrop-filter: none !important;
+}
+
+html[data-ui='neobrutalism'] .focus-stage .grid > div span:last-child {
+	color: #111111 !important;
+	font-weight: 800;
+}
+
+html[data-ui='neobrutalism'] .focus-stage button {
+	background: #ffffff !important;
+	color: #111111 !important;
+	border: 2px solid #111111 !important;
+	border-radius: 4px !important;
+	box-shadow: 3px 3px 0 #111111;
+	font-weight: 800;
+}
+
+/* ----------------------------------------------------------------------------
+ * TERMINAL — Dark obsidian canvas, phosphor green, crisp monospace console
+ * ---------------------------------------------------------------------------- */
+html[data-ui='terminal'] {
+	--radius: 0.125rem;
+	--background: #090d0b;
+	--foreground: #d1fae5;
+	--card: #0f1713;
+	--card-foreground: #d1fae5;
+	--popover: #0c1410;
+	--popover-foreground: #d1fae5;
+	--primary: #4ade80;
+	--primary-foreground: #052e16;
+	--secondary: #16251f;
+	--secondary-foreground: #86efac;
+	--muted: #13201b;
+	--muted-foreground: #6ee7b7;
+	--accent: #183026;
+	--accent-foreground: #4ade80;
+	--destructive: #f87171;
+	--destructive-foreground: #450a0a;
+	--border: #1f3a2c;
+	--input: #234533;
+	--ring: #4ade80;
+	--birthday: #fbbf24;
+	--birthday-bg: #2a210c;
+	color-scheme: dark;
+}
+
+html[data-ui='terminal'] :is(.default, .christmas, .tet) {
+	--background: #090d0b;
+	--foreground: #d1fae5;
+	--primary: #4ade80;
+	--primary-foreground: #052e16;
+	--muted-foreground: #6ee7b7;
+	--accent: #183026;
+	--accent-foreground: #4ade80;
+	--border: #1f3a2c;
+	--input: #234533;
+	--ring: #4ade80;
+}
+
+html[data-ui='terminal'] body {
+	background-color: var(--background);
+	background-image:
+		linear-gradient(rgba(74, 222, 128, 0.03) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(74, 222, 128, 0.03) 1px, transparent 1px);
+	background-size: 28px 28px;
+	font-family:
+		'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+html[data-ui='terminal'] :is(h1, h2, h3) {
+	letter-spacing: -0.02em;
+	color: #ecfdf5;
+}
+
+html[data-ui='terminal'] header {
+	background: rgba(9, 13, 11, 0.92) !important;
+	border-bottom: 1px solid #26503b !important;
+}
+
+html[data-ui='terminal'] :is([data-slot='card'], [data-slot='agenda'], [data-slot='gantt']) {
+	border: 1px solid #26503b !important;
+	border-radius: 2px !important;
+	box-shadow: none !important;
+	background: #0f1713;
+}
+
+html[data-ui='terminal'] :is([data-slot='dialog'], [data-slot='dropdown']) {
+	border: 1px solid #4ade80 !important;
+	border-radius: 2px !important;
+	box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.15) !important;
+	background: #0c1410;
+}
+
+html[data-ui='terminal'] [data-slot='segmented'] {
+	border: 1px solid #26503b !important;
+	border-radius: 2px !important;
+	background: #0b120e;
+}
+
+html[data-ui='terminal']
+	:is([data-slot='button'], [data-slot='range-trigger'], [data-slot='theme-trigger']) {
+	border-radius: 2px !important;
+	box-shadow: none !important;
+}
+
+html[data-ui='terminal'] [data-slot='input'],
+html[data-ui='terminal'] select {
+	border-radius: 2px !important;
+	background: #0b120e;
+	color: #ecfdf5;
+	border-color: #26503b !important;
+}
+
+html[data-ui='terminal'] [data-slot='badge'] {
+	border-radius: 2px !important;
+	border: 1px solid #26503b;
+}
+
+html[data-ui='terminal'] .feature,
+html[data-ui='terminal'] .cover {
+	background: linear-gradient(120deg, #0b1a13, #112a1f) !important;
+	border: 1px solid #4ade80 !important;
+	border-radius: 2px !important;
+	box-shadow: 0 0 28px rgba(74, 222, 128, 0.08);
+	color: #ecfdf5;
+}
+
+html[data-ui='terminal'] .feature .tabular-nums {
+	color: #4ade80;
+	text-shadow: 0 0 12px rgba(74, 222, 128, 0.35);
+}
+
+html[data-ui='terminal'] .feature button:first-child {
+	background: #4ade80 !important;
+	color: #052e16 !important;
+	border-radius: 2px !important;
+}
+
+html[data-ui='terminal'] .feature button:last-child {
+	border-radius: 2px !important;
+	border-color: #2d5e45 !important;
+	color: #86efac !important;
+}
+
+html[data-ui='terminal'] .category,
+html[data-ui='terminal'] .view {
+	border-radius: 2px !important;
+}
+
+html[data-ui='terminal'] .category[aria-pressed='true'],
+html[data-ui='terminal'] .view[aria-pressed='true'] {
+	background: #4ade80 !important;
+	color: #052e16 !important;
+}
+
+html[data-ui='terminal'] .date {
+	background: #16251f !important;
+	color: #4ade80 !important;
+	border: 1px solid #26503b;
+	border-radius: 2px !important;
+}
+
+html[data-ui='terminal'] .timer {
+	color: #4ade80;
+}
+
+html[data-ui='terminal'] .timer.birthday {
+	color: #fbbf24 !important;
+}
+
+html[data-ui='terminal'] .focus-stage {
+	background: #060a08 !important;
+}
+
+html[data-ui='terminal'] .focus-stage::before {
+	display: none !important;
+}
+
+html[data-ui='terminal'] .focus-stage .grid > div {
+	background: #0d1612 !important;
+	border: 1px solid #2d5e45 !important;
+	border-radius: 2px !important;
+	color: #4ade80 !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * EDITORIAL — Warm alabaster paper, serif display headings, hairline ink rules
+ * ---------------------------------------------------------------------------- */
+html[data-ui='editorial'] {
+	--radius: 0rem;
+	--background: #faf6ef;
+	--foreground: #1c1917;
+	--card: #fffdf9;
+	--card-foreground: #1c1917;
+	--popover: #fffdf9;
+	--popover-foreground: #1c1917;
+	--primary: #1c1917;
+	--primary-foreground: #faf6ef;
+	--secondary: #f0e9dd;
+	--secondary-foreground: #1c1917;
+	--muted: #f3ede2;
+	--muted-foreground: #625a50;
+	--accent: #eee6d8;
+	--accent-foreground: #1c1917;
+	--destructive: #b91c1c;
+	--destructive-foreground: #fffdf9;
+	--border: #d6ccc0;
+	--input: #b8aba0;
+	--ring: #b91c1c;
+	--birthday: #b91c1c;
+	--birthday-bg: #fceaea;
+}
+
+html[data-ui='editorial'] :is(.default, .christmas, .tet) {
+	--background: #faf6ef;
+	--foreground: #1c1917;
+	--primary: #1c1917;
+	--primary-foreground: #faf6ef;
+	--muted-foreground: #625a50;
+	--accent: #eee6d8;
+	--accent-foreground: #1c1917;
+	--border: #d6ccc0;
+	--input: #b8aba0;
+	--ring: #b91c1c;
+}
+
+html[data-ui='editorial'] :is(h1, h2, h3) {
+	font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+	letter-spacing: -0.015em;
+}
+
+html[data-ui='editorial'] header {
+	background: #faf6ef !important;
+	border-bottom: 2px solid #1c1917 !important;
+	backdrop-filter: none !important;
+}
+
+html[data-ui='editorial'] header nav a {
+	border-radius: 0 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.72rem;
+}
+
+html[data-ui='editorial'] header nav a.bg-accent {
+	background: transparent !important;
+	color: #b91c1c !important;
+	border-bottom: 2px solid #b91c1c;
+}
+
+html[data-ui='editorial'] :is([data-slot='card'], [data-slot='agenda'], [data-slot='gantt']) {
+	border: 1px solid #1c1917 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: #fffdf9;
+}
+
+html[data-ui='editorial'] :is([data-slot='dialog'], [data-slot='dropdown']) {
+	border: 1px solid #1c1917 !important;
+	border-radius: 0 !important;
+	box-shadow: 0 20px 50px rgba(28, 25, 23, 0.14) !important;
+}
+
+html[data-ui='editorial'] [data-slot='segmented'] {
+	border: 1px solid #1c1917 !important;
+	border-radius: 0 !important;
+	background: transparent;
+}
+
+html[data-ui='editorial']
+	:is([data-slot='button'], [data-slot='range-trigger'], [data-slot='theme-trigger']) {
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+html[data-ui='editorial'] [data-slot='input'],
+html[data-ui='editorial'] select {
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: #fffdf9;
+}
+
+html[data-ui='editorial'] [data-slot='badge'] {
+	border-radius: 0 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-size: 0.65rem;
+}
+
+html[data-ui='editorial'] .feature,
+html[data-ui='editorial'] .cover {
+	background: #1c1917 !important;
+	border-radius: 0 !important;
+	border-top: 4px solid #b91c1c;
+	color: #faf6ef;
+}
+
+html[data-ui='editorial'] .feature h2,
+html[data-ui='editorial'] .cover h1 {
+	font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+	font-weight: 500;
+}
+
+html[data-ui='editorial'] .feature button {
+	border-radius: 0 !important;
+}
+
+html[data-ui='editorial'] .category,
+html[data-ui='editorial'] .view {
+	border-radius: 0 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-size: 0.72rem;
+}
+
+html[data-ui='editorial'] .category[aria-pressed='true'],
+html[data-ui='editorial'] .view[aria-pressed='true'] {
+	background: #1c1917 !important;
+	color: #faf6ef !important;
+}
+
+html[data-ui='editorial'] .date {
+	background: transparent !important;
+	color: #1c1917 !important;
+	border-right: 1px solid #d6ccc0;
+	border-radius: 0 !important;
+	padding-right: 10px;
+}
+
+html[data-ui='editorial'] .timer {
+	font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+	font-style: italic;
+}
+
+html[data-ui='editorial'] .timer.birthday {
+	color: #b91c1c !important;
+}
+
+html[data-ui='editorial'] .focus-stage {
+	background: #1c1917 !important;
+}
+
+html[data-ui='editorial'] .focus-stage::before {
+	display: none !important;
+}
+
+html[data-ui='editorial'] .focus-stage h1 {
+	font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+	font-weight: 500;
+}
+
+html[data-ui='editorial'] .focus-stage .grid > div {
+	border-radius: 0 !important;
+	border-color: rgba(250, 246, 239, 0.25) !important;
+	background: transparent !important;
+}

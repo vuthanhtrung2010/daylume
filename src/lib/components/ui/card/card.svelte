@@ -11,6 +11,7 @@
 </script>
 
 <div
+	data-slot="card"
 	class={cn('rounded-xl border bg-card text-card-foreground shadow-xs', className)}
 	{...restProps}
 >

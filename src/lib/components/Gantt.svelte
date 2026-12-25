@@ -33,7 +33,11 @@
 	);
 </script>
 
-<section class="overflow-hidden rounded-2xl border bg-card" aria-label="Gantt timeline">
+<section
+	data-slot="gantt"
+	class="overflow-hidden rounded-2xl border bg-card"
+	aria-label="Gantt timeline"
+>
 	<div class="flex flex-wrap items-center justify-between gap-2 border-b p-3 text-sm">
 		<div class="flex items-center gap-1">
 			<button

@@ -33,6 +33,11 @@
 	let { class: className = '', variant = 'default', children, ...restProps }: Props = $props();
 </script>
 
-<span class={cn(badgeVariants({ variant }), className)} {...restProps}>
+<span
+	data-slot="badge"
+	data-variant={variant}
+	class={cn(badgeVariants({ variant }), className)}
+	{...restProps}
+>
 	{@render children?.()}
 </span>
