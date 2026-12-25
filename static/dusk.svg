@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#202951"/><stop offset=".7" stop-color="#aa7197"/><stop offset="1" stop-color="#ffb47e"/></linearGradient>
-<linearGradient id="veil"><stop stop-color="#202951"/><stop offset=".55" stop-color="#202951" stop-opacity="0"/></linearGradient>
-<pattern id="stars" patternUnits="userSpaceOnUse" width="150" height="110"><path fill="#ffeda3" d="M50 24l2 6 5 2-5 1-2 7-2-7-5-1 5-2z"/><circle fill="#fff" cx="120" cy="65" r="2"/><circle fill="#fff" cx="85" cy="14" r="1"/></pattern>
-</defs>
-<path fill="url(#sky)" d="M0 0h660v260H0z"/><path fill="url(#stars)" d="M0 0h660v160H0z"/>
-<circle fill="#ffdb97" cx="453" cy="138" r="64"/>
-<path fill="#665681" d="M0 178l150-72 113 63 70-38 88 42 115-39 124 54v72H0"/>
-<path fill="#443f6c" d="M0 230l133-44 142-49 160 69 115-47 110-60v161H0"/>
-<path fill="#262e58" d="M0 190q120-55 240-5t210 46q86-12 210-72v101H0"/>
-<path fill="url(#veil)" d="M0 0h660v260H0z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#202951"/><stop offset=".7" stop-color="#aa7197"/><stop offset="1" stop-color="#ffb47e"/></linearGradient><linearGradient id="veil"><stop stop-color="#202951"/><stop offset=".55" stop-color="#202951" stop-opacity="0"/></linearGradient><pattern id="stars" width="150" height="110" patternUnits="userSpaceOnUse"><path fill="#ffeda3" d="M50 24l2 6 5 2-5 1-2 7-2-7-5-1 5-2z"/><circle cx="120" cy="65" r="2" fill="#fff"/><circle cx="85" cy="14" r="1" fill="#fff"/></pattern></defs><path fill="url(#sky)" d="M0 0h660v260H0z"/><path fill="url(#stars)" d="M0 0h660v160H0z"/><circle cx="453" cy="138" r="64" fill="#ffdb97"/><path fill="#665681" d="M0 178l150-72 113 63 70-38 88 42 115-39 124 54v72H0"/><path fill="#443f6c" d="M0 230l133-44 142-49 160 69 115-47 110-60v161H0"/><path fill="#262e58" d="M0 190q120-55 240-5t210 46q86-12 210-72v101H0"/><path fill="url(#veil)" d="M0 0h660v260H0z"/></svg>
