@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { Snowflake, LogOut, Users } from '@lucide/svelte';
 	import { Button } from '#lib/components/ui/button';
+	import ThemeSwitcher from '#lib/components/ThemeSwitcher.svelte';
 
 	let { data, children } = $props();
 
@@ -100,7 +101,8 @@
 					</nav>
 				</div>
 
-				<div class="flex min-w-0 items-center sm:gap-3">
+				<div class="flex min-w-0 items-center gap-1 sm:gap-3">
+					<ThemeSwitcher />
 					{#if winter}
 						<button
 							class="snow-toggle rounded-lg p-2 hover:bg-accent"

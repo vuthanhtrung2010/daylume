@@ -6,6 +6,7 @@
 	import FocusMode from '#lib/components/FocusMode.svelte';
 	import { formatCompactCountdown, formatCountdownParts, formatEventDate } from '#lib/countdown';
 	import { season, shareTheme } from '#lib/season';
+	import ThemeSwitcher from '#lib/components/ThemeSwitcher.svelte';
 	let { data } = $props();
 	let nowMs = $state(Date.now());
 	let focus = $derived(data.share.defaultMode === 'focus');
@@ -63,11 +64,14 @@
 	hidden={focus && events.length > 0}
 	class="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-6 sm:py-10"
 >
-	<div class="flex items-center justify-between">
+	<div class="flex items-center justify-between gap-2">
 		<a href="/" class="flex items-center gap-2 font-semibold">
 			<img src="/daylume.png" class="rounded-lg" alt="" width="30" height="30" />Daylume
 		</a>
-		<span class="text-xs text-muted-foreground">Shared countdown</span>
+		<div class="flex items-center gap-2">
+			<span class="hidden text-xs text-muted-foreground sm:inline">Shared countdown</span>
+			<ThemeSwitcher compact />
+		</div>
 	</div>
 	<header class="cover rounded-3xl text-white">
 		<div class="space-y-2">
@@ -90,7 +94,7 @@
 			<h2 class="font-semibold">
 				Upcoming <span class="ml-1 text-sm text-muted-foreground">{events.length}</span>
 			</h2>
-			<div class="flex rounded-xl border bg-card p-1">
+			<div data-slot="segmented" class="flex rounded-xl border bg-card p-1">
 				<button class="view" aria-pressed={!gantt} onclick={() => (gantt = false)}>
 					<List size={15} />List
 				</button>
@@ -102,7 +106,7 @@
 		{#if gantt}
 			<Gantt {events} {nowMs} days={data.share.days} onOpen={openFocus} />
 		{:else}
-			<ul class="divide-y overflow-hidden rounded-2xl border bg-card">
+			<ul data-slot="agenda" class="divide-y overflow-hidden rounded-2xl border bg-card">
 				{#each events as ev, i (ev)}
 					<li>
 						<button

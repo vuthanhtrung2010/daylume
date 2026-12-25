@@ -13,19 +13,21 @@
 	} from '#lib/components/ui/card';
 	import { Input } from '#lib/components/ui/input';
 	import { Label } from '#lib/components/ui/label';
+	import ThemeSwitcher from '#lib/components/ThemeSwitcher.svelte';
 
 	let { form } = $props();
 	let submitting = $state(false);
 </script>
 
-<div class="flex min-h-screen items-center justify-center px-4 py-12">
+<div class="relative flex min-h-screen items-center justify-center px-4 py-12">
+	<div class="absolute top-4 right-4">
+		<ThemeSwitcher />
+	</div>
 	<div class="w-full max-w-md space-y-6">
 		<div class="flex flex-col items-center gap-2 text-center">
 			<img src="/daylume.png" alt="" class="rounded-lg" width="44" height="44" />
 			<h1 class="text-2xl font-semibold tracking-tight">Daylume</h1>
-			<p class="text-sm text-muted-foreground">
-				Live countdowns across all your Google Calendars.
-			</p>
+			<p class="text-sm text-muted-foreground">Live countdowns across all your Google Calendars.</p>
 		</div>
 
 		<Card>
@@ -46,7 +48,9 @@
 			>
 				<CardContent class="space-y-4">
 					{#if form?.error}
-						<div class="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-sm text-destructive">
+						<div
+							class="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
+						>
 							{form.error}
 						</div>
 					{/if}
@@ -88,7 +92,10 @@
 					</Button>
 					<p class="text-center text-sm text-muted-foreground">
 						Don't have an account?
-						<a href="/signup" class="font-medium text-foreground underline-offset-4 hover:underline">
+						<a
+							href="/signup"
+							class="font-medium text-foreground underline-offset-4 hover:underline"
+						>
 							Create one
 						</a>
 					</p>

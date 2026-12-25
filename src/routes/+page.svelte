@@ -208,6 +208,7 @@
 				</Button>
 				<DropdownMenu.Root>
 					<DropdownMenu.Trigger
+						data-slot="range-trigger"
 						disabled={refreshing}
 						class="inline-flex h-9 items-center gap-1 rounded-lg border bg-card px-2 text-sm font-medium hover:bg-accent sm:gap-2 sm:px-3"
 					>
@@ -216,6 +217,7 @@
 						/>
 					</DropdownMenu.Trigger>
 					<DropdownMenu.Content
+						data-slot="dropdown"
 						align="end"
 						sideOffset={5}
 						class="z-50 min-w-44 rounded-xl border bg-card p-1 shadow-lg"
@@ -338,7 +340,7 @@
 			</section>
 		{/if}
 		<div class="flex flex-wrap items-center justify-between gap-3">
-			<div class="flex gap-1 rounded-xl border bg-card p-1">
+			<div data-slot="segmented" class="flex gap-1 rounded-xl border bg-card p-1">
 				{#each categories as category (category)}
 					<button
 						class="category"
@@ -386,7 +388,7 @@
 				onOpen={(i) => openDetails(filteredEvents[i])}
 			/>
 		{:else if agenda.length}
-			<ul class="divide-y overflow-hidden rounded-2xl border bg-card">
+			<ul data-slot="agenda" class="divide-y overflow-hidden rounded-2xl border bg-card">
 				{#each agenda as ev (ev.key)}
 					{const date = $derived(new Date(ev.isAllDay ? ev.start + 'T00:00:00' : ev.start))}
 					{const parts = $derived(formatCountdownParts(ev.start, ev.end, ev.isAllDay, nowMs))}

@@ -28,6 +28,7 @@
 			class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs transition-opacity"
 		/>
 		<DialogPrimitive.Content
+			data-slot="dialog"
 			class={cn(
 				'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border bg-card p-6 text-card-foreground shadow-xl',
 				className
