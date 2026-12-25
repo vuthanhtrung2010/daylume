@@ -55,8 +55,10 @@
 	{/if}
 	{#if data.user && !isAuthPage}
 		<header class="sticky top-0 z-40 border-b bg-card/85 backdrop-blur-md">
-			<div class="mx-auto flex h-15 max-w-6xl items-center justify-between px-4 sm:px-6">
-				<div class="flex items-center gap-1 sm:gap-6">
+			<div
+				class="mx-auto flex h-15 max-w-6xl items-center justify-between px-2 min-[360px]:px-4 sm:px-6"
+			>
+				<div class="flex items-center gap-1 md:gap-6">
 					<a
 						href="/"
 						aria-label="Daylume"
@@ -69,8 +71,8 @@
 					<nav class="flex items-center gap-1">
 						<a
 							href="/"
-							class="rounded-md px-2 py-1.5 text-sm font-medium transition-colors sm:px-3 {page.url
-								.pathname === '/'
+							class="rounded-md px-1 py-1.5 text-sm font-medium transition-colors min-[360px]:px-2 sm:px-3 {page
+								.url.pathname === '/'
 								? 'bg-accent text-accent-foreground'
 								: 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
 						>
@@ -78,7 +80,7 @@
 						</a>
 						<a
 							href="/accounts"
-							class="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors sm:px-3 {page.url.pathname.startsWith(
+							class="inline-flex items-center gap-1.5 rounded-md px-1 py-1.5 text-sm font-medium transition-colors min-[360px]:px-2 sm:px-3 {page.url.pathname.startsWith(
 								'/accounts'
 							)
 								? 'bg-accent text-accent-foreground'
@@ -90,7 +92,7 @@
 					</nav>
 				</div>
 
-				<div class="flex items-center sm:gap-3">
+				<div class="flex min-w-0 items-center sm:gap-3">
 					{#if winter}
 						<button
 							class="snow-toggle rounded-lg p-2 hover:bg-accent"
@@ -102,8 +104,27 @@
 							<Snowflake size={18} />
 						</button>
 					{/if}
-					<span class="hidden text-sm text-muted-foreground sm:inline">
-						{data.user.name}
+					<span class="flex min-w-0 items-center gap-2" title={data.user.name}>
+						<span
+							aria-hidden="true"
+							class="relative mx-1 grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-accent text-xs font-semibold text-accent-foreground ring-1 ring-border sm:mx-0"
+						>
+							{data.initials}
+							{#key data.avatarUrl}
+								<img
+									src={data.avatarUrl}
+									width="32"
+									height="32"
+									alt=""
+									referrerpolicy="no-referrer"
+									class="absolute inset-0 size-full object-cover"
+									onerror={(event) => event.currentTarget.setAttribute('hidden', '')}
+								/>
+							{/key}
+						</span>
+						<span class="max-w-48 truncate text-sm text-muted-foreground max-md:sr-only">
+							{data.user.name}
+						</span>
 					</span>
 					<form method="POST" action="/logout">
 						<Button
@@ -114,7 +135,7 @@
 							class="gap-1.5 px-2"
 						>
 							<LogOut class="size-4" />
-							<span class="hidden sm:inline">Sign out</span>
+							<span class="hidden md:inline">Sign out</span>
 						</Button>
 					</form>
 				</div>
