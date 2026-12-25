@@ -30,7 +30,11 @@
 			/* Session only */
 		}
 	}
-	let isAuthPage = $derived(page.url.pathname === '/login' || page.url.pathname === '/signup');
+	let isAuthPage = $derived(
+		page.url.pathname === '/login' ||
+			page.url.pathname === '/signup' ||
+			page.url.pathname.startsWith('/s/')
+	);
 </script>
 
 <svelte:head>

@@ -14,8 +14,12 @@
 		PinOff,
 		Plus,
 		RefreshCw,
-		Search
+		Search,
+		Share2,
+		Maximize2
 	} from '@lucide/svelte';
+	import FocusMode from '#lib/components/FocusMode.svelte';
+	import ShareDialog from '#lib/components/ShareDialog.svelte';
 	import { Badge } from '#lib/components/ui/badge';
 	import { Button } from '#lib/components/ui/button';
 	import { Card, CardContent } from '#lib/components/ui/card';
@@ -33,6 +37,8 @@
 
 	let { data } = $props();
 
+	import { deserialize } from '$app/forms';
+	import { goto, invalidateAll } from '$app/navigation';
 	import { DropdownMenu } from 'bits-ui';
 	import { onMount } from 'svelte';
 	let events: CountdownEvent[] = $derived(data.events);
@@ -59,6 +65,8 @@
 	let pinningKey = $state<string | null>(null);
 	let selectedEvent = $state<CountdownEvent | null>(null);
 	let dialogOpen = $state(false);
+	let shareOpen = $state(false);
+	let focusOpen = $state(false);
 	let nowMs = $state(Date.now());
 
 	onMount(() => {
@@ -112,21 +120,15 @@
 			: null
 	);
 
-	async function loadEvents(nextDays = days, bypassCache = false) {
+	async function loadEvents(nextDays = days) {
 		refreshing = true;
 		error = '';
 		try {
-			const params = new URLSearchParams({ days: String(nextDays), type: 'all' });
-			if (bypassCache) params.set('refresh', '1');
-			const res = await fetch(`/api/events?${params.toString()}`);
-			if (!res.ok) throw new Error();
-			const payload = (await res.json()) as {
-				events: CountdownEvent[];
-				warnings: CalendarWarning[];
-			};
-			events = payload.events;
-			warnings = payload.warnings;
-			days = nextDays;
+			if (nextDays !== days) {
+				await goto(`/?days=${nextDays}`);
+			} else {
+				await invalidateAll();
+			}
 		} catch {
 			error = 'Could not refresh countdowns. Please try again.';
 		} finally {
@@ -139,17 +141,17 @@
 		error = '';
 		pinningKey = ev.key;
 		try {
-			const res = await fetch('/api/events/pin', {
+			const formData = new FormData();
+			formData.set('googleAccountId', ev.googleAccountId);
+			formData.set('calendarId', ev.calendarId);
+			formData.set('eventId', ev.eventId);
+			const res = await fetch('/?/pin', {
 				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					googleAccountId: ev.googleAccountId,
-					calendarId: ev.calendarId,
-					eventId: ev.eventId
-				})
+				body: formData
 			});
-			if (!res.ok) throw new Error();
-			const { pinned } = (await res.json()) as { pinned: boolean };
+			const result = deserialize(await res.text());
+			if (result.type !== 'success') throw new Error();
+			const pinned = Boolean(result.data?.pinned);
 			events = events.map((item) => (item.key === ev.key ? { ...item, isPinned: pinned } : item));
 			if (selectedEvent?.key === ev.key) {
 				selectedEvent = { ...selectedEvent, isPinned: pinned };
@@ -171,7 +173,26 @@
 	<div class="flex flex-wrap items-center justify-between gap-2">
 		<h1 class="text-xl font-semibold tracking-tight sm:text-3xl">Countdowns</h1>
 		{#if data.accountCount}
-			<div class="flex items-center gap-2">
+			<div class="flex flex-wrap items-center gap-2">
+				<Button
+					variant="outline"
+					disabled={filteredEvents.length === 0}
+					onclick={() => (focusOpen = true)}
+					title="Focus mode"
+					class="gap-1.5 px-2.5 sm:px-3"
+				>
+					<Maximize2 size={16} />
+					<span class="hidden sm:inline">Focus</span>
+				</Button>
+				<Button
+					variant="outline"
+					onclick={() => (shareOpen = true)}
+					title="Share countdowns"
+					class="gap-1.5 px-2.5 sm:px-3"
+				>
+					<Share2 size={16} />
+					<span class="hidden sm:inline">Share</span>
+				</Button>
 				<DropdownMenu.Root>
 					<DropdownMenu.Trigger
 						disabled={refreshing}
@@ -203,7 +224,7 @@
 					aria-label="Refresh countdowns"
 					title="Refresh"
 					disabled={refreshing}
-					onclick={() => loadEvents(days, true)}
+					onclick={() => loadEvents(days)}
 					class="px-2.5"
 				>
 					<RefreshCw class={refreshing ? 'animate-spin' : ''} size={16} />
@@ -489,6 +510,24 @@
 		</div>
 	{/if}
 </Dialog>
+
+<ShareDialog
+	bind:open={shareOpen}
+	shares={data.shares}
+	events={available}
+	currentDays={days}
+	currentHideHolidays={hideHolidays}
+/>
+
+{#if focusOpen}
+	<FocusMode
+		events={filteredEvents}
+		startIndex={heroEvent ? Math.max(filteredEvents.indexOf(heroEvent), 0) : 0}
+		{nowMs}
+		title="Daylume Focus"
+		onClose={() => (focusOpen = false)}
+	/>
+{/if}
 
 <style>
 	.feature {

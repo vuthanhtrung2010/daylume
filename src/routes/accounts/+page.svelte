@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { deserialize } from '$app/forms';
 	import { invalidateAll } from '$app/navigation';
 	import {
 		AlertTriangle,
@@ -36,12 +37,15 @@
 		busyCalendarId = calendarId;
 		feedback = null;
 		try {
-			const res = await fetch(`/api/calendars/${calendarId}/toggle`, {
+			const formData = new FormData();
+			formData.set('calendarId', calendarId);
+			formData.set('isEnabled', String(nextChecked));
+			const res = await fetch('/accounts?/toggleCalendar', {
 				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ isEnabled: nextChecked })
+				body: formData
 			});
-			if (!res.ok) {
+			const result = deserialize(await res.text());
+			if (result.type !== 'success') {
 				feedback = { type: 'error', text: 'Failed to update calendar visibility.' };
 				return;
 			}
@@ -55,12 +59,19 @@
 		busyAccountId = accountId;
 		feedback = null;
 		try {
-			const res = await fetch(`/api/accounts/${accountId}/sync-calendars`, {
-				method: 'POST'
+			const formData = new FormData();
+			formData.set('accountId', accountId);
+			const res = await fetch('/accounts?/syncCalendars', {
+				method: 'POST',
+				body: formData
 			});
-			if (!res.ok) {
-				const body = (await res.json().catch(() => ({}))) as { error?: string };
-				feedback = { type: 'error', text: body.error ?? `Failed to refresh calendars for ${email}.` };
+			const result = deserialize(await res.text());
+			if (result.type !== 'success') {
+				const errText = result.type === 'failure' ? String(result.data?.error ?? '') : '';
+				feedback = {
+					type: 'error',
+					text: errText || `Failed to refresh calendars for ${email}.`
+				};
 				return;
 			}
 			feedback = { type: 'success', text: `Synced calendar list for ${email}.` };
@@ -77,10 +88,14 @@
 		busyAccountId = accountId;
 		feedback = null;
 		try {
-			const res = await fetch(`/api/accounts/${accountId}/disconnect`, {
-				method: 'POST'
+			const formData = new FormData();
+			formData.set('accountId', accountId);
+			const res = await fetch('/accounts?/disconnect', {
+				method: 'POST',
+				body: formData
 			});
-			if (!res.ok) {
+			const result = deserialize(await res.text());
+			if (result.type !== 'success') {
 				feedback = { type: 'error', text: `Failed to disconnect ${email}.` };
 				return;
 			}

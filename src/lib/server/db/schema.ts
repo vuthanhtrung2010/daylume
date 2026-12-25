@@ -100,7 +100,34 @@ export const pinnedEvents = sqliteTable(
 	]
 );
 
+export const sharedCountdowns = sqliteTable(
+	'shared_countdowns',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => crypto.randomUUID()),
+		userId: text('user_id')
+			.notNull()
+			.references(() => users.id, { onDelete: 'cascade' }),
+		slug: text('slug').notNull().unique(),
+		title: text('title').notNull(),
+		eventFilter: text('event_filter').notNull().default('all'),
+		selectedKeys: text('selected_keys'),
+		hideHolidays: integer('hide_holidays', { mode: 'boolean' }).notNull().default(false),
+		days: integer('days').notNull().default(90),
+		defaultMode: text('default_mode').notNull().default('focus'),
+		isActive: integer('is_active', { mode: 'boolean' }).notNull().default(true),
+		createdAt: integer('created_at').notNull(),
+		updatedAt: integer('updated_at').notNull()
+	},
+	(table) => [
+		index('shared_countdowns_user_id_idx').on(table.userId),
+		uniqueIndex('shared_countdowns_slug_idx').on(table.slug)
+	]
+);
+
 export type UserRow = typeof users.$inferSelect;
 export type GoogleAccountRow = typeof googleAccounts.$inferSelect;
 export type GoogleCalendarRow = typeof googleCalendars.$inferSelect;
 export type PinnedEventRow = typeof pinnedEvents.$inferSelect;
+export type SharedCountdownRow = typeof sharedCountdowns.$inferSelect;
