@@ -36,6 +36,7 @@ export const GET: RequestHandler = async ({ locals, cookies, url }) => {
 		redirect(303, '/accounts?error=missing_oauth_config');
 	}
 
+	let connectedEmail: string | null = null;
 	try {
 		const tokens = await exchangeCodeForTokens({
 			code,
@@ -100,13 +101,13 @@ export const GET: RequestHandler = async ({ locals, cookies, url }) => {
 		}
 
 		await syncAccountCalendars(locals.db, accountId, tokens.access_token);
-
-		redirect(303, `/accounts?connected=${encodeURIComponent(userInfo.email)}`);
+		connectedEmail = userInfo.email;
 	} catch (err) {
-		if (err && typeof err === 'object' && 'status' in err && 'location' in err) {
-			throw err;
-		}
 		console.error('Google OAuth callback failed:', err);
-		redirect(303, '/accounts?error=oauth_exchange_failed');
 	}
+
+	if (connectedEmail) {
+		redirect(303, `/accounts?connected=${encodeURIComponent(connectedEmail)}`);
+	}
+	redirect(303, '/accounts?error=oauth_exchange_failed');
 };
