@@ -1,0 +1,163 @@
+<script lang="ts">
+	import './layout.css';
+	import { page } from '$app/state';
+	import { Snowflake, LogOut, Users } from '@lucide/svelte';
+	import { Button } from '#lib/components/ui/button';
+
+	let { data, children } = $props();
+
+	import { onMount } from 'svelte';
+	import { season } from '#lib/season';
+	let theme = $state(season(new Date()));
+	let winter = $derived(theme === 'christmas');
+	let snow = $state(true);
+	onMount(() => {
+		const check = () => (theme = season(new Date()));
+		check();
+		const timer = setInterval(check, 30000);
+		try {
+			snow = localStorage.getItem('daylume.snow') !== 'off';
+		} catch {
+			/* Storage unavailable */
+		}
+		return () => clearInterval(timer);
+	});
+	function toggleSnow() {
+		snow = !snow;
+		try {
+			localStorage.setItem('daylume.snow', snow ? 'on' : 'off');
+		} catch {
+			/* Session only */
+		}
+	}
+	let isAuthPage = $derived(page.url.pathname === '/login' || page.url.pathname === '/signup');
+</script>
+
+<svelte:head>
+	<link rel="icon" type="image/png" href="/favicon.png" />
+	<link rel="apple-touch-icon" href="/daylume.png" />
+	<title>Daylume — Google Calendar Countdowns</title>
+</svelte:head>
+
+<div class={['min-h-screen bg-background text-foreground', theme]}>
+	{#if winter && snow}
+		<div class="snow" aria-hidden="true">
+			{#each Array.from({ length: 36 }, (_, i) => i) as i (i)}
+				<span
+					style:left={((i * 37) % 100) + '%'}
+					style:animation-duration={12 + (i % 11) + 's'}
+					style:animation-delay={-((i * 7.3) % 21) + 's'}
+				>
+					<Snowflake size={9 + (i % 10)} />
+				</span>
+			{/each}
+		</div>
+	{/if}
+	{#if data.user && !isAuthPage}
+		<header class="sticky top-0 z-40 border-b bg-card/85 backdrop-blur-md">
+			<div class="mx-auto flex h-15 max-w-6xl items-center justify-between px-4 sm:px-6">
+				<div class="flex items-center gap-1 sm:gap-6">
+					<a
+						href="/"
+						aria-label="Daylume"
+						class="flex items-center gap-2 font-semibold tracking-tight text-foreground"
+					>
+						<img src="/daylume.png" alt="" class="rounded-lg" width="32" height="32" />
+						<span class="hidden min-[520px]:inline">Daylume</span>
+					</a>
+
+					<nav class="flex items-center gap-1">
+						<a
+							href="/"
+							class="rounded-md px-2 py-1.5 text-sm font-medium transition-colors sm:px-3 {page.url
+								.pathname === '/'
+								? 'bg-accent text-accent-foreground'
+								: 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
+						>
+							Countdowns
+						</a>
+						<a
+							href="/accounts"
+							class="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors sm:px-3 {page.url.pathname.startsWith(
+								'/accounts'
+							)
+								? 'bg-accent text-accent-foreground'
+								: 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
+						>
+							<Users class="hidden size-3.5 sm:block" />
+							Accounts
+						</a>
+					</nav>
+				</div>
+
+				<div class="flex items-center sm:gap-3">
+					{#if winter}
+						<button
+							class="snow-toggle rounded-lg p-2 hover:bg-accent"
+							aria-label="Snowfall"
+							aria-pressed={snow}
+							title={snow ? 'Turn off snow' : 'Turn on snow'}
+							onclick={toggleSnow}
+						>
+							<Snowflake size={18} />
+						</button>
+					{/if}
+					<span class="hidden text-sm text-muted-foreground sm:inline">
+						{data.user.name}
+					</span>
+					<form method="POST" action="/logout">
+						<Button
+							aria-label="Sign out"
+							type="submit"
+							variant="ghost"
+							size="sm"
+							class="gap-1.5 px-2"
+						>
+							<LogOut class="size-4" />
+							<span class="hidden sm:inline">Sign out</span>
+						</Button>
+					</form>
+				</div>
+			</div>
+		</header>
+	{/if}
+
+	<main>
+		{@render children()}
+	</main>
+</div>
+
+<style>
+	.snow {
+		position: fixed;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+		z-index: 45;
+		color: #8cbec9;
+	}
+	.snow span {
+		position: absolute;
+		top: -24px;
+		opacity: 0.55;
+		animation: fall linear infinite;
+	}
+	@keyframes fall {
+		50% {
+			transform: translate(32px, 52vh) rotate(110deg);
+		}
+		100% {
+			transform: translate(-10px, calc(100vh + 40px)) rotate(220deg);
+		}
+	}
+	.snow-toggle[aria-pressed='true'] {
+		background: var(--accent);
+		color: var(--primary);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.snow,
+		.snow-toggle {
+			display: none;
+		}
+	}
+</style>

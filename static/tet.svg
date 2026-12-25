@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 660 260">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#801931"/><stop offset="1" stop-color="#ed7040"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#801931"/><stop offset=".45" stop-color="#801931" stop-opacity="0"/></linearGradient>
+<radialGradient id="silk"><stop stop-color="#ffb446"/><stop offset=".66" stop-color="#f24324"/><stop offset="1" stop-color="#b51520"/></radialGradient>
+<g id="lamp" stroke="#ffcf70" stroke-width="2">
+<path d="M0-170V82m-6-16-3 34m15-34 3 34m-9-34v37" stroke-width="4"/>
+<ellipse rx="49" ry="47" fill="url(#silk)"/>
+<g fill="none" opacity=".7"><ellipse rx="31" ry="47"/><ellipse rx="13" ry="47"/></g>
+<path fill="#ffbf42" d="M-18-51h36v7h-36zM-18 44h36v7h-36z"/>
+<circle cy="62" r="5" fill="#ffcf70"/>
+</g>
+<g id="flower" fill="#ffd359">
+<circle cy="-9" r="7"/><circle cx="-9" cy="-2" r="7"/><circle cx="9" cy="-2" r="7"/><circle cx="6" cy="8" r="7"/><circle cx="-6" cy="8" r="7"/><circle r="5" fill="#ef721c"/>
+</g>
+<g id="spark" fill="#ffdf87"><path d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2z"/></g>
+<linearGradient id="lacquer" x2=".4" y2="1">
+  <stop stop-color="#ff5932"/><stop offset="1" stop-color="#c30929"/>
+</linearGradient>
+<linearGradient id="gold" x2=".7" y2="1">
+  <stop stop-color="#fff6b0"/><stop offset=".55" stop-color="#ffcf52"/><stop offset="1" stop-color="#e88a15"/>
+</linearGradient>
+<g id="note">
+  <rect x="-28" y="-132" width="56" height="102" rx="3" fill="#a3e2c7" stroke="#fff5cf" stroke-width="2"/>
+  <path d="M-23-119q8 0 8-8h30q0 8 8 8v78h-46z" fill="none" stroke="#308a79" stroke-width="2"/>
+  <circle cy="-102" r="15" fill="#298979" stroke="#e7ffc9" stroke-width="2"/>
+  <text y="-96" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="19" fill="#fff4bf">₫</text>
+</g>
+<g id="lucky-money" stroke-linejoin="round">
+  <path d="M-36-88 0-118 36-88V0h-72z" fill="#95152a" stroke="#ffbf49" stroke-width="2"/>
+  <use xlink:href="#note" transform="rotate(10 0 -70)"/>
+  <use xlink:href="#note" transform="rotate(-5 0 -70)"/>
+  <path d="M-36-88Q0-58 36-88V-5Q36 0 31 0h-62q-5 0-5-5z" fill="url(#lacquer)" stroke="#ffdd74" stroke-width="2.5"/>
+  <path d="M-31-78Q0-56 31-78v65q-8 0-8 8h-46q0-8-8-8z" fill="none" stroke="#ffb34f" stroke-width="1.5"/>
+  <circle cy="-39" r="21" fill="#a30923" stroke="url(#gold)" stroke-width="3"/>
+  <use xlink:href="#flower" y="-39"/>
+</g>
+<g id="coin">
+  <circle r="14" fill="url(#gold)" stroke="#fff1a1" stroke-width="2"/>
+  <circle r="10" fill="none" stroke="#d48313" stroke-width="2"/>
+  <rect x="-4" y="-4" width="8" height="8" rx="1" fill="#ad4820"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0h660v260H0z"/>
+<circle cx="350" cy="153" r="69" fill="#ffe294"/>
+<path fill="#d84a32" d="M0 206Q145 85 260 175T455 174T660 148V260H0"/>
+<path fill="#ac2231" d="M0 207Q138 114 270 201T510 192T660 202V260H0"/>
+<path fill="#82172c" d="M0 238Q93 165 304 228T544 216T660 233V260H0"/>
+<path d="M199 140h145m-95-7h50m61 43h80m-43-8h32" stroke="#ffca79" stroke-width="3" stroke-linecap="round"/>
+<use xlink:href="#lamp" transform="translate(245 40) scale(.58)"/>
+<use xlink:href="#lamp" transform="translate(483 99) scale(1.12)"/>
+<use xlink:href="#lamp" transform="translate(590 150) scale(.78)"/>
+<path fill="none" stroke="#57172b" stroke-width="8" d="M680 12Q550 76 471 24T325 30M569 41Q581 80 679 83M441 9L379 60M265 278Q244 195 152 158M242 226L277 172"/>
+<g fill="#658052"><path d="M532 42q-8 32-40 26 9-21 40-26M596 71q28-29 50-18-19 19-50 18M408 37q25 8 19 30-18-3-19-30M228 211q-15-27-5-40 15 15 5 40"/></g>
+<use xlink:href="#flower" x="380" y="58"/><use xlink:href="#flower" x="417" y="13"/><use xlink:href="#flower" x="446" y="21"/><use xlink:href="#flower" x="537" y="40"/><use xlink:href="#flower" x="574" y="52"/><use xlink:href="#flower" x="609" y="77"/><use xlink:href="#flower" x="639" y="31"/><use xlink:href="#flower" x="330" y="23"/><use xlink:href="#flower" x="273" y="172"/><use xlink:href="#flower" x="250" y="205"/><use xlink:href="#flower" x="209" y="195"/>
+<use xlink:href="#spark" x="287" y="78"/><use xlink:href="#spark" x="404" y="81"/><use xlink:href="#spark" x="539" y="174"/><use xlink:href="#spark" x="587" y="21"/><use xlink:href="#spark" x="310" y="217"/>
+<path fill="url(#fade)" d="M0 0h660v260H0z"/>
+<ellipse cx="390" cy="238" rx="99" ry="9" fill="#590d25" opacity=".5"/>
+<use xlink:href="#lucky-money" transform="translate(357 224) rotate(-18) scale(.9)"/>
+<use xlink:href="#lucky-money" transform="translate(399 232) rotate(11)"/>
+<use xlink:href="#coin" transform="translate(319 228) rotate(-20)"/>
+<use xlink:href="#coin" transform="translate(447 230) rotate(20)"/>
+<use xlink:href="#coin" transform="translate(467 236) scale(1 .43)"/>
+<use xlink:href="#spark" x="299" y="195"/>
+<use xlink:href="#spark" x="456" y="202"/>
+<use xlink:href="#spark" x="371" y="117"/>
+</svg>
