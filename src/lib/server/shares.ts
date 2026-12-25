@@ -3,7 +3,7 @@ import type { CountdownEvent } from '#lib/countdown';
 import { isGoogleHoliday } from '#lib/countdown';
 
 export type ShareEventFilter = 'all' | 'event' | 'birthday' | 'selected';
-export type ShareDefaultMode = 'board' | 'focus';
+export type ShareDefaultMode = 'board' | 'focus' | 'gantt';
 
 export interface PublicCountdownEvent {
 	id: string;
@@ -55,7 +55,7 @@ export function sanitizeShareFilter(value: unknown): ShareEventFilter {
 }
 
 export function sanitizeShareMode(value: unknown): ShareDefaultMode {
-	return value === 'board' ? 'board' : 'focus';
+	return value === 'board' || value === 'gantt' ? value : 'focus';
 }
 
 export function sanitizeShareDays(value: unknown): number {

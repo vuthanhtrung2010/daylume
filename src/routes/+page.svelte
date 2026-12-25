@@ -16,8 +16,10 @@
 		RefreshCw,
 		Search,
 		Share2,
+		ChartGantt,
 		Maximize2
 	} from '@lucide/svelte';
+	import Gantt from '#lib/components/Gantt.svelte';
 	import FocusMode from '#lib/components/FocusMode.svelte';
 	import ShareDialog from '#lib/components/ShareDialog.svelte';
 	import { Badge } from '#lib/components/ui/badge';
@@ -66,6 +68,7 @@
 	let selectedEvent = $state<CountdownEvent | null>(null);
 	let dialogOpen = $state(false);
 	let shareOpen = $state(false);
+	let gantt = $state(false);
 	let focusOpen = $state(false);
 	let nowMs = $state(Date.now());
 
@@ -175,6 +178,16 @@
 		{#if data.accountCount}
 			<div class="flex flex-wrap items-center gap-2">
 				<Button
+					variant={gantt ? 'default' : 'outline'}
+					aria-label="Gantt view"
+					title="Gantt view"
+					aria-pressed={gantt}
+					onclick={() => (gantt = !gantt)}
+					class="gap-1.5 px-2.5 sm:px-3"
+				>
+					<ChartGantt size={16} /><span class="hidden sm:inline">Gantt</span>
+				</Button>
+				<Button
 					variant="outline"
 					disabled={filteredEvents.length === 0}
 					onclick={() => (focusOpen = true)}
@@ -283,7 +296,7 @@
 			</CardContent>
 		</Card>
 	{:else}
-		{#if heroEvent && heroParts}
+		{#if !gantt && heroEvent && heroParts}
 			{const featured = $derived(heroEvent)}
 			<section class="feature">
 				<div class="feature-copy">
@@ -366,6 +379,12 @@
 					</p>
 				</CardContent>
 			</Card>
+		{:else if gantt}<Gantt
+				events={filteredEvents}
+				{nowMs}
+				{days}
+				onOpen={(i) => openDetails(filteredEvents[i])}
+			/>
 		{:else if agenda.length}
 			<ul class="divide-y overflow-hidden rounded-2xl border bg-card">
 				{#each agenda as ev (ev.key)}
@@ -511,14 +530,14 @@
 	{/if}
 </Dialog>
 
-<ShareDialog
-	bind:open={shareOpen}
-	shares={data.shares}
-	events={available}
-	currentDays={days}
-	currentHideHolidays={hideHolidays}
-/>
-
+{#if shareOpen}<ShareDialog
+		bind:open={shareOpen}
+		shares={data.shares}
+		events={available}
+		currentDays={days}
+		currentHideHolidays={hideHolidays}
+	/>
+{/if}
 {#if focusOpen}
 	<FocusMode
 		events={filteredEvents}

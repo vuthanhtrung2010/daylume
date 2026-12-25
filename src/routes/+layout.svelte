@@ -7,12 +7,16 @@
 	let { data, children } = $props();
 
 	import { onMount } from 'svelte';
-	import { season } from '#lib/season';
-	let theme = $state(season(new Date()));
+	import { season, shareTheme } from '#lib/season';
+	let automatic = $state(season(new Date()));
+	const override = $derived(
+		page.url.pathname.startsWith('/s/') ? shareTheme(page.url.searchParams.get('theme')) : 'auto'
+	);
+	const theme = $derived(override === 'auto' ? automatic : override);
 	let winter = $derived(theme === 'christmas');
 	let snow = $state(true);
 	onMount(() => {
-		const check = () => (theme = season(new Date()));
+		const check = () => (automatic = season(new Date()));
 		check();
 		const timer = setInterval(check, 30000);
 		try {
@@ -40,7 +44,7 @@
 <svelte:head>
 	<link rel="icon" type="image/png" href="/favicon.png" />
 	<link rel="apple-touch-icon" href="/daylume.png" />
-	<title>Daylume — Google Calendar Countdowns</title>
+	{#if !page.url.pathname.startsWith('/s/')}<title>Daylume — Google Calendar Countdowns</title>{/if}
 </svelte:head>
 
 <div class={['min-h-screen bg-background text-foreground', theme]}>

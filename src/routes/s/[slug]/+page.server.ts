@@ -45,7 +45,7 @@ export const load: PageServerLoad = async ({ locals, params, setHeaders }) => {
 	});
 
 	setHeaders({
-		'Cache-Control': 'public, max-age=60, s-maxage=60'
+		'Cache-Control': 'private, no-store'
 	});
 
 	return {

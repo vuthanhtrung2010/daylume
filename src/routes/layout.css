@@ -103,3 +103,8 @@ button:enabled {
 	--input: #e6cfbb;
 	--ring: #ad3440;
 }
+
+.default {
+	--scene-color: #202951;
+	--scene: url('/dusk.svg');
+}

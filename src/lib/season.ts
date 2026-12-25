@@ -13,3 +13,14 @@ export function season(date: Date) {
 		(Date.UTC(year, month, date.getDate()) - Date.UTC(year, tet.month - 1, tet.day)) / 86400000;
 	return offset >= -7 && offset < 7 ? 'tet' : 'christmas';
 }
+
+export const shareThemes = {
+	auto: 'Seasonal',
+	default: 'Dusk',
+	christmas: 'Winter',
+	tet: 'Tết'
+} as const;
+export type ShareTheme = keyof typeof shareThemes;
+export function shareTheme(value: string | null): ShareTheme {
+	return value === 'default' || value === 'christmas' || value === 'tet' ? value : 'auto';
+}
